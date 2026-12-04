@@ -1,0 +1,81 @@
+data_id,kind,name,common_name,parent,technology,psr_type,capacity_mw,location,provider,units,timeseries
+plant:gem-L100000500135,plant,Gravelines nuclear power plant,Gravelines nuclear power plant,FR,nuclear,B14,5460,"2.1332,51.0141",entsoe,6,6
+plant:gem-L100000500032,plant,Paluel nuclear power plant,Paluel nuclear power plant,FR,nuclear,B14,5320,"0.6354,49.8582",entsoe,4,4
+plant:gem-L100000500038,plant,Cattenom nuclear power plant,Cattenom nuclear power plant,FR,nuclear,B14,5200,"6.2169,49.416",entsoe,4,4
+plant:gem-L100000500005,plant,Flamanville nuclear power plant,Flamanville nuclear power plant,FR,nuclear,B14,4260,"-1.8823,49.5366",entsoe,3,3
+plant:gem-L100000500130,plant,Cruas nuclear power plant,Cruas nuclear power plant,FR,nuclear,B14,3660,"4.7546,44.6325",entsoe,4,4
+plant:gem-L100000500132,plant,Tricastin nuclear power plant,Tricastin nuclear power plant,FR,nuclear,B14,3660,"4.7311,44.3311",entsoe,4,4
+plant:gem-L100000500134,plant,Blayais nuclear power plant,Blayais nuclear power plant,FR,nuclear,B14,3640,"-0.6932,45.256",entsoe,4,4
+plant:gem-L100000500133,plant,Chinon nuclear power plant,Chinon nuclear power plant,FR,nuclear,B14,3620,"0.1656,47.2254",entsoe,4,4
+plant:gem-L100000500136,plant,Bugey nuclear power plant,Bugey nuclear power plant,FR,nuclear,B14,3580,"5.2706,45.7973",entsoe,4,4
+plant:gem-L100000500137,plant,Dampierre nuclear power plant,Dampierre nuclear power plant,FR,nuclear,B14,3560,"2.5185,47.7321",entsoe,4,4
+plant:gem-L100000500007,plant,Chooz nuclear power plant,Chooz nuclear power plant,FR,nuclear,B14,3000,"4.7872,50.0901",entsoe,2,2
+plant:gem-L100000500006,plant,Civaux nuclear power plant,Civaux nuclear power plant,FR,nuclear,B14,2990,"0.6582,46.4555",entsoe,2,2
+plant:gem-L100000500034,plant,St. Alban nuclear power plant,St. Alban nuclear power plant,FR,nuclear,B14,2670,"4.7554,45.4043",entsoe,2,2
+plant:gem-L100000500033,plant,Penly nuclear power plant,Penly nuclear power plant,FR,nuclear,B14,2660,"1.2107,49.9764",entsoe,2,2
+plant:gem-L100000500035,plant,Belleville nuclear power plant,Belleville nuclear power plant,FR,nuclear,B14,2620,"2.87501,47.5103",entsoe,2,2
+plant:gem-L100000500036,plant,Golfech nuclear power plant,Golfech nuclear power plant,FR,nuclear,B14,2620,"0.8443,44.106",entsoe,2,2
+plant:gem-L100000500037,plant,Nogent nuclear power plant,Nogent nuclear power plant,FR,nuclear,B14,2620,"3.5181,48.5171",entsoe,2,2
+plant:gem-L100000500131,plant,Saint-Laurent nuclear power plant,Saint-Laurent nuclear power plant,FR,nuclear,B14,1830,"1.5783,47.7197",entsoe,2,2
+plant:17W100P100P02756,plant,GRAND MAISON,Grand Maison hydroelectric plant,FR,hydro,B10,1714,"6.0515,45.1454",entsoe,12,2
+plant:gem-L100000400098,plant,Emile Huchet power station,Emile Huchet power station,FR,hard_coal,B05,1465,"6.70146,49.15326",entsoe,3,6
+plant:gem-L100000101856,plant,Cordemais power station,Cordemais power station,FR,hard_coal,B05,1160,"-1.88156,47.27671",entsoe,2,2
+plant:gem-L100000400102,plant,Martigues-Ponteau power station,Martigues-Ponteau power station,FR,gas,B04,930,"5.02112,43.35822",entsoe,2,2
+plant:17W100P100P02772,plant,MONTEZIC,Montézic hydroelectric plant,FR,hydro,B10,910,"2.6432,44.7372",entsoe,4,2
+plant:17W100P100P02780,plant,REVIN,Revin hydroelectric plant,FR,hydro,B10,800,"4.6171,49.9276",entsoe,4,2
+plant:17W100P100P0350I,plant,DK6,DK6 (Dunkerque) power station,FR,gas,B04,796,"2.3255,51.0482",entsoe,4,1
+plant:gem-L100000101853,plant,Provence power station,Provence power station,FR,hard_coal,B05,745,"5.48754,43.46948",entsoe,2,2
+plant:17W100P100P02764,plant,SUPER BISSORTE,Super Bissorte hydroelectric plant,FR,hydro,B10,742,"6.5779,45.2047",entsoe,5,2
+plant:17W100P100P0280D,plant,BATHIE,Bâthie hydroelectric plant,FR,hydro,B12,600,"6.4443,45.6452",entsoe,6,2
+plant:17W100P100P0244H,plant,BOUCHAIN 7,Bouchain power station,FR,gas,B04,585,"3.3164,50.29721",entsoe,1,1
+plant:gem-L100000104715,plant,Vaires power station,Vaires power station,FR,oil,B06,542,"2.65585,48.87364",entsoe,3,3
+plant:17W000002144988S,plant,FERME EOLIENNE DE VENT-DES-ILES,Yeu And Noirmoutier wind farm,FR,wind,B18,500,"-2.5585,46.9001",entsoe,2,2
+plant:17W0000022653653,plant,FERME EOLIENNE DE RIDENS-DE-DIEPPE,Dieppe-Le Treport wind farm,FR,wind,B18,500,"1.0274,50.1876",entsoe,2,1
+plant:gem-L100000400088,plant,Amfard power station,Amfard power station,FR,gas,B04,500,"0.22,49.48",entsoe,4,3
+plant:17W000001445568W,plant,FECAMP,Fecamp wind farm,FR,wind,B18,497,"0.2986,49.8447",entsoe,2,2
+plant:17W000001521205J,plant,PARC EOLIEN EN MER DE LA BAIE DE ST-BRIEUC,Saint-Brieuc wind farm,FR,wind,B18,496,"-2.6931,48.7782",entsoe,2,1
+plant:17W100P100P0273A,plant,CHEYLAS,Cheylas hydroelectric plant,FR,hydro,B10,485,"6.0013,45.3865",entsoe,2,1
+plant:17W000001345677Y,plant,BANC DE GUERANDE,Saint Nazaire wind farm,FR,wind,B18,480,"-2.2724,47.2146",entsoe,2,1
+plant:17W000001023704Q,plant,COMPAGNIE ELECTRIQUE DE BRETAGNE,Landivisiau power station,FR,gas,B04,446,"-4.07166,48.5222",entsoe,1,3
+plant:17W100P100P0290A,plant,POUGET,Pouget hydroelectric plant,FR,hydro,B12,446,"2.7701,44.0597",entsoe,1,2
+plant:17W100P100P0341J,plant,PONT SUR SAMBRE,Pont sur sambre power station,FR,gas,B04,439,"3.86807,50.22915",entsoe,1,2
+plant:17W100P100P0334G,plant,SPEM,Montoir-De-Bretagne power station,FR,gas,B04,435,"-2.13716,47.30721",entsoe,1,1
+plant:17W100P100P0340L,plant,CROIX DE METZ,Croix-de-Metz (Toul) power station,FR,gas,B04,434,"5.91468,48.69336",entsoe,2,1
+plant:17W100P100P0351G,plant,CYCOFOS,Cycofos power station,FR,gas,B04,428,"4.88652,43.42801",entsoe,1,1
+plant:17W100P100P0243J,plant,BLENOD 5,Blénod power station,FR,gas,B04,427,"6.08003,48.86909",entsoe,1,1
+plant:17W100P100P0337A,plant,COMBIGOLFE,Combigolfe power station,FR,gas,B04,425,"4.8676,43.4072",entsoe,1,1
+plant:17W100P100P0318E,plant,BAYET MORANDES (LES),Bayet Combined Cycle power station,FR,gas,B04,411,"3.3007,46.2731",entsoe,2,1
+plant:17W100P100P02829,plant,BROMMAT,Brommat hydroelectric plant,FR,hydro,B12,406,"2.6834,44.7682",entsoe,1,3
+plant:17W100P100P0319C,plant,GENISSIAT,Genissiat hydroelectric plant,FR,hydro,B11,397.5,"5.8128,46.0527",entsoe,6,1
+plant:17W100P100P02748,plant,COCHE,Coche hydroelectric plant,FR,hydro,B10,384,"6.5103,45.4968",entsoe,1,2
+plant:17W100P100P02926,plant,SERRE PONCON,Serre Ponçon hydroelectric plant,FR,hydro,B12,384,"6.2696,44.4709",entsoe,0,2
+plant:17W100P100P02861,plant,MONTEYNARD,Monteynard hydroelectric plant,FR,hydro,B12,366,"5.7726,44.8722",entsoe,0,2
+plant:17W100P100P0300X,plant,VILLARODIN,Villarodin hydroelectric plant,FR,hydro,B12,364,"6.7164,45.2128",entsoe,2,2
+plant:17W100P100P0279Z,plant,AIGLE,L'Aigle hydroelectric plant,FR,hydro,B12,360,"2.2248,45.2438",entsoe,1,2
+plant:gem-L100000406384,plant,Montereau power station,Montereau power station,FR,oil,B06,350,"2.85126,48.38025",entsoe,2,2
+plant:17W100P100P0324J,plant,BOLLENE,Bollène hydroelectric plant,FR,hydro,B11,349.2,"4.7418,44.3039",entsoe,6,1
+plant:gem-L100000408805,plant,Brennilis power station,Brennilis power station,FR,oil,B06,304,"-3.86916,48.35703",entsoe,3,3
+plant:gem-L100000805908,plant,Cestas solar farm,,FR,solar,,300,"-0.8077,44.7262",gem,1,0
+plant:17W100P100P02853,plant,MALGOVERT,Malgovert hydroelectric plant,FR,hydro,B12,297,"6.791,45.6178",entsoe,0,2
+plant:17W100P100P0302T,plant,CHASTANG,Chastang hydroelectric plant,FR,hydro,B11,293,"2.0098,45.1518",entsoe,3,2
+plant:17W100P100P0301V,plant,VOUGLANS,Vouglans hydroelectric plant,FR,hydro,B12,285,"5.6634,46.3968",entsoe,0,2
+plant:17W100P100P0323L,plant,CHATEAUNEUF-DU-RHONE,Henri Poincaré hydroelectric plant,FR,hydro,B11,275.4,"4.7092,44.498",entsoe,6,1
+plant:gem-L100000406382,plant,Vitry-Arrighi power station,Vitry-Arrighi power station,FR,oil,B06,254,"2.41879,48.78649",entsoe,2,2
+plant:17W0000023852161,plant,CERNAY,,FR,other,B20,240,"4.08661,49.26993",entsoe,1,1
+plant:17W100P100P0272C,plant,RANCE,,FR,marine,B13,240,"-2.02389,48.618",entsoe,0,2
+plant:17W100P100P02942,plant,SISTERON,Sisteron hydroelectric plant,FR,hydro,B12,240,"5.9186,44.2093",entsoe,2,2
+plant:17W100P100P0281B,plant,BORT,Bort hydroelectric plant,FR,hydro,B12,235,"2.4986,45.4127",entsoe,2,2
+plant:17W0000016003398,plant,CENTRALE SOLAIRE PHOTOVOLTAIQUE DE CONSTANTIN,,FR,solar,B16,230,"5.46044,44.12325",entsoe,0,1
+plant:gem-L100000601677,plant,Saint Pierre Cognet hydroelectric plant,Saint Pierre Cognet hydroelectric plant,FR,hydro,B11,223,"5.7732,44.8725",entsoe,1,4
+plant:17W100P100P0327D,plant,BEAUCAIRE,Beaucaire hydroelectric plant,FR,hydro,B11,210,"4.6424,43.8238",entsoe,6,1
+plant:17W100P100P02667,plant,GENNEVILLIERS 1,Gennevilliers power station,FR,gas,B04,203,"2.26144,48.93699",entsoe,1,1
+plant:17W100P100P0321P,plant,BEAUCHASTEL,Beauchastel hydroelectric plant,FR,hydro,B11,192,"4.8099,44.8242",entsoe,6,1
+plant:gem-L100000601652,plant,Logis Neuf hydroelectric plant,Logis Neuf hydroelectric plant,FR,hydro,B11,191.8,"4.7868,44.6763",entsoe,6,2
+plant:17W100P100P02918,plant,PRAGNERES,Pragnères hydroelectric plant,FR,hydro,B12,189.2,"0.0102,42.8205",entsoe,0,2
+plant:17W100P100P0288Y,plant,ORAISON,Oraison hydroelectric plant,FR,hydro,B12,187.5,"5.9253,43.9212",entsoe,0,1
+plant:17W100P100P0325H,plant,CADEROUSSE,Caderousse hydroelectric plant,FR,hydro,B11,186.6,"4.7233,44.0961",entsoe,6,1
+plant:17W100P100P02934,plant,SARRANS,Sarrans hydroelectric plant,FR,hydro,B12,183,"2.7395,44.828",entsoe,0,2
+plant:17W100P100P0320R,plant,BOURG les VALENCE,Bourg Les Valence hydroelectric plant,FR,hydro,B11,180,"4.8724,44.9612",entsoe,6,1
+plant:17W100P100P0303R,plant,FESSENHEIM,Fessenheim hydroelectric plant,FR,hydro,B11,175,"7.5706,47.9146",entsoe,0,1
+plant:gem-L100000408745,plant,Dirinon power station,Dirinon power station,FR,oil,B06,170,"-4.26233,48.38986",entsoe,2,2
+plant:georisques-0005704598,plant,Sud Marne,,FR,wind,,163.8,"3.9726,48.68015",georisques,30,0
