@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import samplePlotUrl from "../../final-plot2520252812529_173c29b849f80bcf77ecbea4e15caef6_35ba1028e7ec472f715f854bbf1b1a73_1782988998617.geojson?url";
 import GeoJsonLayer from "./GeoJsonLayer";
+import { useMap } from "./MapContext";
 
 const PLOT_STR = ["to-string", ["get", "PLOT_NO"]];
 const SLASH_IDX = ["index-of", "/", PLOT_STR];
@@ -67,7 +68,12 @@ const EXTRUSION_PAINT = {
   ],
 };
 
-function GeoJsonSampleControl({ mode = "2d" }) {
+function GeoJsonSampleControl({
+  mode = "2d",
+  defaultCenter = [2.2137, 46.2276],
+  defaultZoom = 5.5,
+}) {
+  const map = useMap();
   const fileInputRef = useRef(null);
   const [geoJsonData, setGeoJsonData] = useState(null);
   const [sourceLabel, setSourceLabel] = useState("");
@@ -104,6 +110,11 @@ function GeoJsonSampleControl({ mode = "2d" }) {
     setSourceLabel("");
     setHovered(null);
     setError("");
+    map?.flyTo({
+      center: defaultCenter,
+      zoom: defaultZoom,
+      duration: 1800,
+    });
   };
 
   const hoveredProps = hovered?.feature?.properties ?? {};

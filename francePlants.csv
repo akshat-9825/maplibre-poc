@@ -79,3 +79,123 @@ plant:17W100P100P0320R,plant,BOURG les VALENCE,Bourg Les Valence hydroelectric p
 plant:17W100P100P0303R,plant,FESSENHEIM,Fessenheim hydroelectric plant,FR,hydro,B11,175,"7.5706,47.9146",entsoe,0,1
 plant:gem-L100000408745,plant,Dirinon power station,Dirinon power station,FR,oil,B06,170,"-4.26233,48.38986",entsoe,2,2
 plant:georisques-0005704598,plant,Sud Marne,,FR,wind,,163.8,"3.9726,48.68015",georisques,30,0
+plant:17W100P100P0307J,plant,KEMBS,Kembs hydroelectric plant,FR,hydro,B11,162.1,"7.5183,47.6548",entsoe,0,1
+plant:gem-L100000601673,plant,Sablons hydroelectric plant,Sablons hydroelectric plant,FR,hydro,B11,160,"4.7975,45.3066",entsoe,4,2
+plant:17W100P100P0296Z,plant,SAINT CHAMAS,Saint Chamas hydroelectric plant,FR,hydro,B12,159,"5.0741,43.529",entsoe,0,3
+plant:17W100P100P0305N,plant,MARCKOLSHEIM,Marckolsheim hydroelectric plant,FR,hydro,B11,156.2,"7.5898,48.1537",entsoe,0,1
+plant:17W100P100P0306L,plant,OTTMARSHEIM,Ottmarsheim hydroelectric plant,FR,hydro,B11,156,"7.5225,47.7741",entsoe,0,1
+plant:17W100P100P0304P,plant,RHINAU,Rhinau hydroelectric plant,FR,hydro,B11,152,"7.6768,48.2844",entsoe,0,1
+plant:17W100P100P0309F,plant,SAUSSAZ,La Saussaz-II hydroelectric plant,FR,hydro,B11,150,"6.475,45.211",entsoe,0,2
+plant:gem-L100000408743,plant,Fos-sur-Mer steel plant power station,,FR,gas,,150,"4.8919,43.4376",gem,4,0
+plant:gem-L100000806308,plant,Marville PV Solar Plant,,FR,solar,,150,"5.4135,49.4554",gem,2,0
+plant:17W100P100P0308H,plant,STRASBOURG,Strasbourg hydroelectric plant,FR,hydro,B11,147.8,"7.7966,48.5256",entsoe,0,1
+plant:17W100P100P0298V,plant,SAINT ESTEVE,Saint Estève hydroelectric plant,FR,hydro,B12,146,"5.385,43.692",entsoe,0,2
+plant:17W100P100P0328B,plant,FR_MAREGES,Maregès hydroelectric plant,FR,hydro,B11,146,"2.3646,45.3917",entsoe,4,1
+plant:gem-L100000407652,plant,Tavaux Works power station,,FR,gas,,141,"5.4086,47.05469",gem,4,0
+plant:17W100P100P0310U,plant,GERSTHEIM,Gerstheim hydroelectric plant,FR,hydro,B11,140.5,"7.7272,48.4021",entsoe,0,1
+plant:17W100P100P0311S,plant,VOGELGRUN,Vogelgrün hydroelectric plant,FR,hydro,B11,140.5,"7.5733,48.0199",entsoe,0,1
+plant:17W100P100P02845,plant,CURBANS,Curbans hydroelectric plant,FR,hydro,B12,139,"6.0616,47.915",entsoe,0,1
+plant:17W100P100P0297X,plant,SAINTE CROIX,Sainte Croix hydroelectric plant,FR,hydro,B12,132.3,"6.1343,43.7375",entsoe,0,2
+plant:gem-L100000400106,plant,Saint-Étienne-du-Rouvray power station,,FR,gas,,132,"1.11589,49.36522",gem,1,0
+plant:17W100B100P0287S,plant,MONTPEZAT,Montpezat hydroelectric plant,FR,hydro,B12,131.8,"6.0888,43.7514",entsoe,0,2
+plant:17W100P100P0314M,plant,HERMILLON,Hermillon hydroelectric plant,FR,hydro,B11,129,"6.3615,45.2848",entsoe,0,2
+plant:17W000000989065O,plant,FR_CPCUSO_GP,Saint-Ouen-sur-Seine power station,FR,gas,B04,126,"2.32764,48.91174",entsoe,1,3
+plant:17W000000989066M,plant,FR_CPCUCOGEVI_GP,Vitry-sur-Seine cogeneration power station,FR,gas,B04,125,"2.41731,48.78924",entsoe,1,2
+plant:17W100P100P0312Q,plant,RANDENS,Randens hydroelectric plant,FR,hydro,B11,124,"6.3208,45.5275",entsoe,0,2
+plant:17W100P100P02837,plant,COMBE D'AVRIEUX,Combe D'Avrieux hydroelectric plant,FR,hydro,B12,123,"6.712,45.215",entsoe,1,2
+plant:gem-L100000601678,plant,Saint Pierre hydroelectric plant,,FR,hydro,,122,"2.3663,45.3906",gem,1,0
+plant:17W100P100P0326F,plant,AVIGNON,Avignon hydroelectric plant,FR,hydro,B11,120,"4.8191,43.9764",entsoe,4,1
+plant:gem-L100000601641,plant,Gervans hydroelectric plant,Gervans hydroelectric plant,FR,hydro,B11,120,"4.8212,45.1094",entsoe,4,2
+plant:17W100P100P0313O,plant,COUESQUE,Couesque hydroelectric plant,FR,hydro,B11,119,"2.5825,44.6953",entsoe,0,1
+plant:17W100P100P0299T,plant,SAINT GUILLERME,Saint Guillerme hydroelectric plant,FR,hydro,B12,116,"6.0717,45.029",entsoe,0,2
+plant:gem-L100000805759,plant,Toul-Rosières Solar Park,,FR,solar,,115,"5.9826,48.783",gem,3,0
+plant:17W100P100P0289W,plant,PIED DE BORNE,Pied De Borne hydroelectric plant,FR,hydro,B12,109.4,"3.9858,44.4788",entsoe,0,2
+plant:gem-L100000920018,plant,Village du Richebourg wind farm,,FR,wind,,109.2,"2.7487,50.5829",gem,2,0
+plant:gem-L100001007703,plant,Auguette power station,,FR,gas,,106.4,"5.00968,43.38156",gem,2,0
+plant:17W000001637625S,plant,BESS_AFD7_BARBAN_SAUCATS,,FR,other,B20,105,"-0.61468,44.61614",entsoe,1,2
+plant:17W100P100P0315K,plant,ASTON,Aston hydroelectric plant,FR,hydro,B11,104,"1.6764,42.7772",entsoe,0,2
+plant:17W100P100P0316I,plant,PASSY,Passy hydroelectric plant,FR,hydro,B11,104,"6.7272,45.917",entsoe,0,1
+plant:17W100P100P02950,plant,ST ETIENNE CANTALES,Saint-Etienne-Cantales hydroelectric plant,FR,hydro,B12,103.3,"2.2184,44.9453",entsoe,0,1
+plant:gem-L100000816748,plant,Les Mées Solar Park,,FR,solar,,99.8,"5.9766,44.0294",gem,3,0
+plant:gem-L100000601654,plant,Mallemort hydroelectric plant,,FR,hydro,,99,"5.2061,43.7161",gem,1,0
+plant:gem-L100000601672,plant,Romanche Gavet hydroelectric plant,,FR,hydro,,97,"5.9613,45.1172",gem,1,0
+plant:gem-L100000601681,plant,Sainte Tulle hydroelectric plant,,FR,hydro,,97,"5.774,43.7865",gem,1,0
+plant:17W000002372025T,plant,DOPPLER CHEVIRE,,FR,other,B20,96.1,"-1.60798,47.18852",entsoe,1,1
+plant:gem-L100000408766,plant,La Madeleine power station,,FR,gas,,96,"6.26467,48.63766",gem,2,0
+plant:gem-L100000601649,plant,Laval De Cere hydroelectric plant,,FR,hydro,,96,"1.9495,44.9532",gem,1,0
+plant:gem-L100000601683,plant,Salon hydroelectric plant,,FR,hydro,,96,"5.1148,43.6331",gem,1,0
+plant:georisques-0006605433,plant,Parc Energies Renouvelables Catalan,,FR,wind,,96,"2.77509,42.72074",georisques,35,0
+plant:georisques-0005517838,plant,Parc Eolien de Calanhel,,FR,wind,,95.5,"-3.50129,48.44952",georisques,11,0
+plant:17W000000012058D,plant,MONTAHUT,Montahut hydroelectric plant,FR,hydro,B12,95,"2.9397,43.5708",entsoe,0,1
+plant:17W000000012829P,plant,HOSPITALET,L'Hospitalet hydroelectric plant,FR,hydro,B12,92.8,"1.7972,42.5879",entsoe,0,1
+plant:georisques-0005704981,plant,Parc éolien du Village de Richebourg,,FR,wind,,92.4,"4.05602,48.6454",georisques,22,0
+plant:17W000001017789F,plant,CHAUTAGNE,Chautagne hydroelectric plant,FR,hydro,B11,90,"5.8112,45.8786",entsoe,2,1
+plant:17W000001017790U,plant,BRENS,Belley hydroelectric plant,FR,hydro,B11,90,"5.699,45.7253",entsoe,2,1
+plant:gem-L100000601651,plant,Les Brevieres hydroelectric plant,,FR,hydro,,90,"6.9247,45.5042",gem,1,0
+plant:17W0000000128028,plant,ORLU,Orlu hydroelectric plant,FR,hydro,B12,88.8,"1.9119,42.6893",entsoe,0,1
+plant:gem-L100000816006,plant,Athies-Samoussy PV solar plant,,FR,solar,,87.5,"3.7003,49.5879",gem,1,0
+plant:gem-L100000407647,plant,Condat-Le-Lardin power station,,FR,gas,,87.2,"1.23011,45.12671",gem,2,0
+plant:gem-L100000601620,plant,Aussois hydroelectric plant,,FR,hydro,,87,"6.7236,45.2518",gem,1,0
+plant:georisques-0003100091,plant,Les Raffauds 2,,FR,wind,,86.6,"-0.02541,46.16254",georisques,3,0
+plant:gem-L100000407933,plant,Saint Fons power station,,FR,gas,,86,"4.84071,45.6864",gem,2,0
+plant:gem-L100001004351,plant,Arsac solar farm,,FR,solar,,84,"-0.6884,44.9972",gem,1,0
+plant:gem-L100000805953,plant,Gréoux-Les-Bains solar farm,,FR,solar,,82,"5.822,43.776",gem,1,0
+plant:gem-L100000408765,plant,Lacq power station,,FR,oil,,81.9,"-0.6445,43.4071",gem,2,0
+plant:17W000001017793O,plant,PIERRE-BENITE,Pierre Bénite hydroelectric plant,FR,hydro,B11,80,"4.8422,45.7018",entsoe,4,1
+plant:gem-L100000408764,plant,Lestrem power station,,FR,gas,,80,"3.10694,49.39816",gem,2,0
+plant:georisques-0005704329,plant,Les Hauts Pays,,FR,wind,,79.95,"5.32451,48.38651",georisques,39,0
+plant:gem-L100000407633,plant,Pont-de-Claix power station,,FR,gas,,78,"5.70327,45.13495",gem,3,0
+plant:gem-L100000601682,plant,Salignac hydroelectric plant,,FR,hydro,,78,"5.9789,44.1371",gem,1,0
+plant:gem-L100000915510,plant,Hauts-Pays wind farm,,FR,wind,,78,"5.2625,48.4667",gem,1,0
+plant:gem-L100001062344,plant,Project Vert solar farm,,FR,solar,,77,"-0.6542,44.1052",gem,1,0
+plant:georisques-0003013675,plant,EOLE EXTENSION SUD MARNE SAS,,FR,wind,,76.7,"3.93948,48.68039",georisques,13,0
+plant:gem-L100000601650,plant,Le Sautet hydroelectric plant,,FR,hydro,,76,"5.9084,44.8166",gem,1,0
+plant:gem-L100001046116,plant,Bissorte hydroelectric plant,,FR,hydro,,76,"6.585,45.2025",gem,1,0
+plant:gem-L100000816743,plant,Les Îlots Blandin floating solar farm,,FR,solar,,74.3,"4.783,48.6609",gem,1,0
+plant:gem-L100001023038,plant,Grandval hydroelectric plant,,FR,hydro,,74,"3.0745,44.9219",gem,1,0
+plant:gem-L100000805812,plant,Salaunes solar farm,,FR,solar,,73,"-0.871,44.913",gem,1,0
+plant:georisques-0005108063,plant,SAS Parc éolien de Champagne Picarde,,FR,wind,,72.6,"3.87194,49.63893",georisques,22,0
+plant:17W000001017794M,plant,VAUGRIS,Vaugris hydroelectric plant,FR,hydro,B11,72,"4.826,45.495",entsoe,4,1
+plant:gem-L100001023036,plant,Eguzon hydroelectric plant,,FR,hydro,,72,"1.613,46.455",gem,1,0
+plant:gem-L100001046110,plant,Jouques hydroelectric plant,,FR,hydro,,72,"5.6569,43.6809",gem,1,0
+plant:gem-L100001046115,plant,Orelle hydroelectric plant,,FR,hydro,,72,"6.5785,45.2047",gem,1,0
+plant:georisques-0007209290,plant,THEIL RABIER ENERGIES,,FR,wind,,72,"0.05873,46.06657",georisques,6,0
+plant:17W000001017791S,plant,BREGNIER-CORDON,Bregnier-Cordon hydroelectric plant,FR,hydro,B11,70,"5.605,45.654",entsoe,2,1
+plant:gem-L100001046109,plant,Golfech hydroelectric plant,,FR,hydro,,69,"0.8538,44.1094",gem,1,0
+plant:gem-L100001023034,plant,Castillon hydroelectric plant,,FR,hydro,,68,"6.538,43.878",gem,1,0
+plant:17W000001017800G,plant,SAUVETERRE,Sauveterre hydroelectric plant,FR,hydro,B11,66,"4.8283,44.0138",entsoe,2,1
+plant:gem-L100001046128,plant,Villerest hydroelectric plant,,FR,hydro,,66,"4.0497,45.9871",gem,1,0
+plant:gem-L100000909666,plant,Basse-Marche wind farm,,FR,wind,,65,"1.0928,46.3013",gem,5,0
+plant:georisques-0005704316,plant,Germinon,,FR,wind,,65,"4.19389,48.89148",georisques,26,0
+plant:gem-L100000816488,plant,Fontenet solar farm,,FR,solar,,64.8,"-0.4607,45.8998",gem,3,0
+plant:georisques-0005518054,plant,BORALEX - Les moulins du Lohan,,FR,wind,,64.6,"-2.53962,48.02453",georisques,17,0
+plant:gem-L100000200254,plant,Ivry-Paris XIII power station,,FR,waste,,64,"2.3876,48.8229",gem,1,0
+plant:gem-L100001046108,plant,Cusset hydroelectric plant,,FR,hydro,,63,"4.9139,45.7678",gem,1,0
+plant:georisques-0005704129,plant,Prévoterie et extension,,FR,wind,,61.2,"3.98983,48.49454",georisques,30,0
+plant:gem-L100001023045,plant,Saint Georges de Commiers hydroelectric plant,,FR,hydro,,60,"5.687,45.006",gem,1,0
+plant:georisques-0006809664,plant,SAS PARC EOLIEN DE SALLES CURAN,,FR,wind,,60,"2.79098,44.1519",georisques,20,0
+plant:gem-L100000201169,plant,Dalkia power station,,FR,biomass,,59.5,"-0.9779,44.6314",gem,2,0
+plant:gem-L100000805881,plant,Labarde Solar Power Plant,,FR,solar,,59,"-0.5492,44.9025",gem,1,0
+plant:gem-L100000919639,plant,Epine Marie Madeleine wind farm,,FR,wind,,58.8,"3.8855,45.9815",gem,2,0
+plant:gem-L100000805758,plant,Massangis Solar Power Plant,,FR,solar,,56,"3.9655,47.634",gem,1,0
+plant:gem-L100001023042,plant,Mazet hydroelectric plant,,FR,hydro,,56,"1.803,45.801",gem,1,0
+plant:georisques-0003012538,plant,Parc éolien de Maison Dieu,,FR,wind,,55.8,"4.36764,48.72315",georisques,18,0
+plant:gem-L100001004389,plant,La Métairie solar farm,,FR,solar,,55,"2.6652,47.7213",gem,1,0
+plant:gem-L100001023041,plant,Manosque-Volx hydroelectric plant,,FR,hydro,,55,"5.8337,43.8501",gem,1,0
+plant:gem-L100001046106,plant,Auzat hydroelectric plant,,FR,hydro,,55,"1.4777,42.7622",gem,1,0
+plant:gem-L100000919817,plant,Melle wind farm,,FR,wind,,54.3,"-0.1479,46.231",gem,1,0
+plant:gem-L100000817172,plant,Saint-Martin-Lalande solar farm,,FR,solar,,54,"2.0122,43.3069",gem,1,0
+plant:gem-L100000915160,plant,La Voie Sacrée wind farm,,FR,wind,,54,"5.255,48.8701",gem,1,0
+plant:gem-L100001023266,plant,Chancy-Pougny hydroelectric plant,,FR,hydro,,54,"5.9766,46.1604",gem,1,0
+plant:gem-L100001046113,plant,Nentilla hydroelectric plant,,FR,hydro,,54,"2.2125,42.7718",gem,1,0
+plant:georisques-0010011576,plant,Parc Eolien du Chemin d'Ablis,,FR,wind,,53.3,"1.86011,48.32781",georisques,26,0
+plant:gem-L100000200253,plant,Isséane Waste-To-Energy power station,,FR,waste,,52,"2.2636,48.8321",gem,1,0
+plant:gem-L100001046111,plant,Luz Saint Sauveur hydroelectric plant,,FR,hydro,,52,"-0.0131,42.8699",gem,1,0
+plant:gem-L100001046125,plant,Saint Martin Vésubie hydroelectric plant,,FR,hydro,,52,"7.2786,44.0439",gem,1,0
+plant:georisques-0005704331,plant,Parc éolien de Langres Sud,,FR,wind,,52,"5.2053,47.71498",georisques,26,0
+plant:georisques-0006605521,plant,Parc éolien du Sambrès,,FR,wind,,52,"2.36459,43.41699",georisques,26,0
+plant:gem-L100000919577,plant,Chemin d'Avesnes-à-Iwuy wind farm,,FR,wind,,51.6,"3.2248,50.136",gem,1,0
+plant:gem-L100001043484,plant,Illange Bertrange solar farm,,FR,solar,,51.2,"6.1805,49.3292",gem,4,0
+plant:gem-L100001046120,plant,Pont Escoffier hydroelectric plant,,FR,hydro,,51,"6.0692,45.0035",gem,1,0
+plant:georisques-0010011794,plant,Moulin d'Emanville,,FR,wind,,51,"1.65092,48.31939",georisques,17,0
+plant:georisques-0005425795,plant,EOLES YONNE SAS,,FR,wind,,50.9,"3.90439,47.64532",georisques,25,0

@@ -7,12 +7,17 @@ import MapNavigation from "./components/MapNavigation";
 import MapView from "./components/MapView";
 import MapViewMode from "./components/MapViewMode";
 import MarkerDetailDrawer from "./components/MarkerDetailDrawer";
-import { parsePlantsCsv, TECHNOLOGY_COLORS } from "./utils/parsePlantsCsv";
+import {
+  buildGridFlows,
+  parsePlantsCsv,
+  TECHNOLOGY_COLORS,
+} from "./utils/parsePlantsCsv";
 
 const FRANCE_CENTER = [2.2137, 46.2276];
-const FRANCE_ZOOM = 5.5;
+const FRANCE_ZOOM = 4.8;
 
 const PLANTS = parsePlantsCsv(francePlantsCsv);
+const FLOWS = buildGridFlows(PLANTS);
 
 const MARKER_CONFIG = {
   title: "Technology",
@@ -44,6 +49,7 @@ function App() {
         <MapDrawTools />
         <DeckMarkerLayers
           data={PLANTS}
+          flows={FLOWS}
           config={MARKER_CONFIG}
           mode={viewMode}
           onSelect={setSelectedPlant}
@@ -53,7 +59,11 @@ function App() {
           onFocus={() => setViewMode("3d")}
           onClose={() => setSelectedPlant(null)}
         />
-        <GeoJsonSampleControl mode={viewMode} />
+        <GeoJsonSampleControl
+          mode={viewMode}
+          defaultCenter={FRANCE_CENTER}
+          defaultZoom={FRANCE_ZOOM}
+        />
       </MapView>
     </main>
   );
