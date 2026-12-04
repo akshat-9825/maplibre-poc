@@ -61,6 +61,7 @@ function GeoJsonLayer({
   layout = {},
   fitBounds = false,
   onClick,
+  onHover,
 }) {
   const map = useMap();
   const generatedId = useId();
@@ -72,6 +73,13 @@ function GeoJsonLayer({
   useEffect(() => {
     onClickRef.current = onClick;
   }, [onClick]);
+
+  const onHoverRef = useRef(onHover);
+  useEffect(() => {
+    onHoverRef.current = onHover;
+  }, [onHover]);
+
+  const hoveredIdRef = useRef(null);
 
   const latestConfigRef = useRef({ data, paint, layout });
   useEffect(() => {
@@ -87,15 +95,46 @@ function GeoJsonLayer({
       }
     };
 
-    const handleMouseEnter = () => {
-      if (onClickRef.current) {
+    const clearHoverState = () => {
+      if (hoveredIdRef.current !== null && map.getSource(sourceId)) {
+        map.setFeatureState(
+          { source: sourceId, id: hoveredIdRef.current },
+          { hover: false },
+        );
+        hoveredIdRef.current = null;
+      }
+    };
+
+    const handleMouseMove = (event) => {
+      const feature = event.features?.[0];
+      if (!feature) return;
+
+      if (feature.id !== undefined && feature.id !== hoveredIdRef.current) {
+        clearHoverState();
+        hoveredIdRef.current = feature.id;
+        map.setFeatureState(
+          { source: sourceId, id: feature.id },
+          { hover: true },
+        );
+      }
+
+      if (onClickRef.current || onHoverRef.current) {
         map.getCanvas().style.cursor = "pointer";
+      }
+      if (onHoverRef.current) {
+        onHoverRef.current({
+          feature,
+          point: event.point,
+          lngLat: event.lngLat,
+        });
       }
     };
 
     const handleMouseLeave = () => {
-      if (onClickRef.current) {
-        map.getCanvas().style.cursor = "";
+      clearHoverState();
+      map.getCanvas().style.cursor = "";
+      if (onHoverRef.current) {
+        onHoverRef.current(null);
       }
     };
 
@@ -107,6 +146,7 @@ function GeoJsonLayer({
         map.addSource(sourceId, {
           type: "geojson",
           data: config.data,
+          generateId: true,
         });
       }
 
@@ -121,11 +161,11 @@ function GeoJsonLayer({
       }
 
       map.off("click", layerId, handleLayerClick);
-      map.off("mouseenter", layerId, handleMouseEnter);
+      map.off("mousemove", layerId, handleMouseMove);
       map.off("mouseleave", layerId, handleMouseLeave);
 
       map.on("click", layerId, handleLayerClick);
-      map.on("mouseenter", layerId, handleMouseEnter);
+      map.on("mousemove", layerId, handleMouseMove);
       map.on("mouseleave", layerId, handleMouseLeave);
     };
 
@@ -138,10 +178,11 @@ function GeoJsonLayer({
     map.on("style.load", addSourceAndLayer);
 
     return () => {
+      clearHoverState();
       map.off("load", addSourceAndLayer);
       map.off("style.load", addSourceAndLayer);
       map.off("click", layerId, handleLayerClick);
-      map.off("mouseenter", layerId, handleMouseEnter);
+      map.off("mousemove", layerId, handleMouseMove);
       map.off("mouseleave", layerId, handleMouseLeave);
 
       if (map.getLayer(layerId)) {

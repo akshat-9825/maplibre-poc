@@ -1,6 +1,7 @@
 import { useState } from "react";
 import francePlantsCsv from "../francePlants.csv?raw";
 import DeckMarkerLayers from "./components/DeckMarkerLayers";
+import GeoJsonSampleControl from "./components/GeoJsonSampleControl";
 import MapNavigation from "./components/MapNavigation";
 import MapView from "./components/MapView";
 import MapViewMode from "./components/MapViewMode";
@@ -41,6 +42,7 @@ function App() {
           config={MARKER_CONFIG}
           mode={viewMode}
         />
+        <GeoJsonSampleControl mode={viewMode} />
       </MapView>
     </main>
   );
