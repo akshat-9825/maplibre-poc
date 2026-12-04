@@ -5,6 +5,7 @@ import GeoJsonSampleControl from "./components/GeoJsonSampleControl";
 import MapNavigation from "./components/MapNavigation";
 import MapView from "./components/MapView";
 import MapViewMode from "./components/MapViewMode";
+import MarkerDetailDrawer from "./components/MarkerDetailDrawer";
 import { parsePlantsCsv, TECHNOLOGY_COLORS } from "./utils/parsePlantsCsv";
 
 const FRANCE_CENTER = [2.2137, 46.2276];
@@ -27,11 +28,13 @@ const MARKER_CONFIG = {
 
 function App() {
   const [viewMode, setViewMode] = useState("2d");
+  const [selectedPlant, setSelectedPlant] = useState(null);
 
   return (
     <main className="h-screen w-screen">
       <MapView center={FRANCE_CENTER} zoom={FRANCE_ZOOM}>
         <MapViewMode
+          mode={viewMode}
           onModeChange={setViewMode}
           resetCenter={FRANCE_CENTER}
           resetZoom={FRANCE_ZOOM}
@@ -41,6 +44,12 @@ function App() {
           data={PLANTS}
           config={MARKER_CONFIG}
           mode={viewMode}
+          onSelect={setSelectedPlant}
+        />
+        <MarkerDetailDrawer
+          item={selectedPlant}
+          onFocus={() => setViewMode("3d")}
+          onClose={() => setSelectedPlant(null)}
         />
         <GeoJsonSampleControl mode={viewMode} />
       </MapView>

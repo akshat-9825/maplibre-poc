@@ -127,12 +127,14 @@ function normalizeBearing(deg) {
 }
 
 function MapViewMode({
+  mode: controlledMode,
   onModeChange,
   resetCenter = [78.235, 9.293],
   resetZoom = 15,
 }) {
   const map = useMap();
-  const [mode, setMode] = useState("2d");
+  const [internalMode, setInternalMode] = useState("2d");
+  const mode = controlledMode ?? internalMode;
   const [projection, setProjection] = useState("mercator");
   const [activeStyle, setActiveStyle] = useState("liberty");
   const [flyover, setFlyover] = useState(false);
@@ -240,7 +242,7 @@ function MapViewMode({
   if (!map) return null;
 
   const handleModeSelect = (nextMode) => {
-    setMode(nextMode);
+    setInternalMode(nextMode);
     map.easeTo({ pitch: nextMode === "3d" ? 60 : 0 });
     if (onModeChange) {
       onModeChange(nextMode);
@@ -256,7 +258,7 @@ function MapViewMode({
 
   const handleReset = () => {
     setFlyover(false);
-    setMode("2d");
+    setInternalMode("2d");
     setProjection("mercator");
     if (onModeChange) {
       onModeChange("2d");
@@ -424,7 +426,7 @@ function MapViewMode({
                 const pitch = Number(e.target.value);
                 map.setPitch(pitch);
                 if (pitch > 0 && mode !== "3d") {
-                  setMode("3d");
+                  setInternalMode("3d");
                   onModeChange?.("3d");
                 }
               }}

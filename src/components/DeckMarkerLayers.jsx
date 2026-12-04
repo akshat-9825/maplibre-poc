@@ -42,6 +42,7 @@ function DeckMarkerLayers({
   config,
   mode = "2d",
   showLegend = true,
+  onSelect,
 }) {
   const baseId = useId().replaceAll(":", "");
   const {
@@ -53,7 +54,7 @@ function DeckMarkerLayers({
     unit = "",
     colors = {},
     elevationScale = 35,
-    columnRadius = 7500,
+    columnRadius = 3000,
     heatmapRadius = 50,
     formatTooltip,
   } = config ?? {};
@@ -218,11 +219,11 @@ function DeckMarkerLayers({
           stroked: true,
           filled: true,
           radiusUnits: "meters",
-          radiusMinPixels: 4,
-          radiusMaxPixels: 28,
+          radiusMinPixels: 2.5,
+          radiusMaxPixels: 16,
           lineWidthMinPixels: 1,
           getPosition: (d) => d.coords,
-          getRadius: (d) => 2500 + Math.sqrt(Math.max(d.weight, 0)) * 280,
+          getRadius: (d) => 1000 + Math.sqrt(Math.max(d.weight, 0)) * 140,
           getFillColor: [...color, 210],
           getLineColor: [255, 255, 255, 220],
         });
@@ -258,7 +259,15 @@ function DeckMarkerLayers({
 
   return (
     <>
-      <DeckGLOverlay layers={layers} getTooltip={getTooltip} />
+      <DeckGLOverlay
+        layers={layers}
+        getTooltip={getTooltip}
+        onClick={(info) => {
+          if (info?.object?.item && onSelect) {
+            onSelect(info.object.item);
+          }
+        }}
+      />
       {layerType === "heatmap" && heatmapGeoJson && (
         <GeoJsonLayer
           id={`${baseId}-heatmap`}
