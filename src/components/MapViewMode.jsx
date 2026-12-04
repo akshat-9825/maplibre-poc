@@ -3,6 +3,7 @@ import { useMap } from "./MapContext";
 
 const SATELLITE_STYLE = {
   version: 8,
+  glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
   sources: {
     "esri-satellite": {
       type: "raster",
@@ -22,12 +23,73 @@ const SATELLITE_STYLE = {
       encoding: "terrarium",
       maxzoom: 15,
     },
+    openmaptiles: {
+      type: "vector",
+      url: "https://tiles.openfreemap.org/planet",
+    },
   },
   layers: [
     {
       id: "esri-satellite-layer",
       type: "raster",
       source: "esri-satellite",
+    },
+    {
+      id: "satellite-boundaries",
+      type: "line",
+      source: "openmaptiles",
+      "source-layer": "boundary",
+      filter: ["in", ["get", "admin_level"], ["literal", [2, 4]]],
+      paint: {
+        "line-color": "rgba(255, 255, 255, 0.45)",
+        "line-width": ["case", ["==", ["get", "admin_level"], 2], 1.5, 0.8],
+      },
+    },
+    {
+      id: "satellite-road-labels",
+      type: "symbol",
+      source: "openmaptiles",
+      "source-layer": "transportation_name",
+      minzoom: 12,
+      layout: {
+        "symbol-placement": "line",
+        "text-field": ["coalesce", ["get", "name:en"], ["get", "name"]],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 11,
+      },
+      paint: {
+        "text-color": "#ffffff",
+        "text-halo-color": "rgba(0, 0, 0, 0.8)",
+        "text-halo-width": 1.5,
+      },
+    },
+    {
+      id: "satellite-place-labels",
+      type: "symbol",
+      source: "openmaptiles",
+      "source-layer": "place",
+      layout: {
+        "text-field": ["coalesce", ["get", "name:en"], ["get", "name"]],
+        "text-font": ["Noto Sans Bold"],
+        "text-size": [
+          "match",
+          ["get", "class"],
+          "country",
+          15,
+          "state",
+          13,
+          "city",
+          14,
+          "town",
+          12,
+          11,
+        ],
+      },
+      paint: {
+        "text-color": "#ffffff",
+        "text-halo-color": "rgba(0, 0, 0, 0.85)",
+        "text-halo-width": 1.5,
+      },
     },
   ],
 };
@@ -71,6 +133,7 @@ function MapViewMode({
 }) {
   const map = useMap();
   const [mode, setMode] = useState("2d");
+  const [projection, setProjection] = useState("mercator");
   const [activeStyle, setActiveStyle] = useState("liberty");
   const [flyover, setFlyover] = useState(false);
   const [camera, setCamera] = useState({
@@ -99,6 +162,33 @@ function MapViewMode({
       map.off("style.load", syncTerrain);
     };
   }, [map, mode]);
+
+  useEffect(() => {
+    if (!map) return;
+
+    const syncProjection = () => {
+      map.setProjection({ type: projection });
+      if (projection === "globe") {
+        map.getContainer().style.backgroundColor = "#000000";
+        map.setSky({
+          "sky-color": "#000000",
+          "horizon-color": "#000000",
+          "atmosphere-blend": 0,
+        });
+      } else {
+        map.getContainer().style.backgroundColor = "";
+      }
+    };
+
+    if (map.isStyleLoaded()) {
+      syncProjection();
+    }
+    map.on("style.load", syncProjection);
+
+    return () => {
+      map.off("style.load", syncProjection);
+    };
+  }, [map, projection]);
 
   useEffect(() => {
     if (!map) return;
@@ -160,6 +250,7 @@ function MapViewMode({
   const handleReset = () => {
     setFlyover(false);
     setMode("2d");
+    setProjection("mercator");
     if (onModeChange) {
       onModeChange("2d");
     }
@@ -193,24 +284,80 @@ function MapViewMode({
           </button>
         </div>
 
-        {/* Mode: 3D / 2D */}
+        {/* Mode: 3D / 2D & Projection: Flat / Globe */}
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-neutral-200">Mode</span>
-          <div className="flex rounded-lg bg-neutral-900 p-0.5 border border-neutral-800">
-            {["3d", "2d"].map((option) => (
+          <div className="flex items-center gap-1.5">
+            <div className="flex rounded-lg bg-neutral-900 p-0.5 border border-neutral-800">
               <button
-                key={option}
                 type="button"
-                onClick={() => handleModeSelect(option)}
-                className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold uppercase transition ${
-                  mode === option
+                aria-label="Flat map projection"
+                title="Flat map"
+                onClick={() => setProjection("mercator")}
+                className={`cursor-pointer rounded-md p-1.5 transition ${
+                  projection === "mercator"
                     ? "bg-neutral-800 text-white shadow-sm"
                     : "text-neutral-400 hover:text-neutral-200"
                 }`}
               >
-                {option}
+                <svg
+                  className="h-3.5 w-3.5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+                  <line x1="9" y1="3" x2="9" y2="18" />
+                  <line x1="15" y1="6" x2="15" y2="21" />
+                </svg>
               </button>
-            ))}
+              <button
+                type="button"
+                aria-label="Globe projection"
+                title="Globe view"
+                onClick={() => setProjection("globe")}
+                className={`cursor-pointer rounded-md p-1.5 transition ${
+                  projection === "globe"
+                    ? "bg-neutral-800 text-white shadow-sm"
+                    : "text-neutral-400 hover:text-neutral-200"
+                }`}
+              >
+                <svg
+                  className="h-3.5 w-3.5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+              </button>
+            </div>
+            <div className="flex rounded-lg bg-neutral-900 p-0.5 border border-neutral-800">
+              {["3d", "2d"].map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => handleModeSelect(option)}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold uppercase transition ${
+                    mode === option
+                      ? "bg-neutral-800 text-white shadow-sm"
+                      : "text-neutral-400 hover:text-neutral-200"
+                  }`}
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
