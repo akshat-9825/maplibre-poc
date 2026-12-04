@@ -1,6 +1,7 @@
 import { ColumnLayer, ScatterplotLayer } from "@deck.gl/layers";
 import { useId, useMemo, useState } from "react";
 import DeckGLOverlay from "./DeckGLOverlay";
+import GeoJsonLayer from "./GeoJsonLayer";
 
 function hslToRgb(h, s, l) {
   const c = (1 - Math.abs(2 * l - 1)) * s;
@@ -53,6 +54,7 @@ function DeckMarkerLayers({
     colors = {},
     elevationScale = 35,
     columnRadius = 7500,
+    heatmapRadius = 50,
     formatTooltip,
   } = config ?? {};
 
@@ -97,6 +99,7 @@ function DeckMarkerLayers({
   }, [data, getCoordinates, categoryKey, weightKey, colors]);
 
   const [disabledCategories, setDisabledCategories] = useState(() => new Set());
+  const [layerType, setLayerType] = useState("markers");
 
   const toggleCategory = (cat) => {
     setDisabledCategories((prev) => {
@@ -110,7 +113,82 @@ function DeckMarkerLayers({
     });
   };
 
-  const layers = useMemo(() => {
+  const { heatmapGeoJson, maxWeight } = useMemo(() => {
+    if (layerType !== "heatmap") {
+      return { heatmapGeoJson: null, maxWeight: 1 };
+    }
+
+    const enabledEntries = categories
+      .filter((cat) => !disabledCategories.has(cat.name))
+      .flatMap((cat) => grouped.get(cat.name)?.items ?? []);
+
+    if (enabledEntries.length === 0) {
+      return { heatmapGeoJson: null, maxWeight: 1 };
+    }
+
+    let peak = 1;
+    const features = enabledEntries.map((entry) => {
+      const weight = Math.max(entry.weight, 1);
+      if (weight > peak) peak = weight;
+      return {
+        type: "Feature",
+        properties: { weight },
+        geometry: { type: "Point", coordinates: entry.coords },
+      };
+    });
+
+    return {
+      heatmapGeoJson: { type: "FeatureCollection", features },
+      maxWeight: peak,
+    };
+  }, [categories, grouped, disabledCategories, layerType]);
+
+  const heatmapPaint = useMemo(
+    () => ({
+      "heatmap-weight": [
+        "interpolate",
+        ["linear"],
+        ["get", "weight"],
+        0,
+        0,
+        maxWeight,
+        1,
+      ],
+      "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 0, 1, 9, 3],
+      "heatmap-radius": [
+        "interpolate",
+        ["linear"],
+        ["zoom"],
+        0,
+        Math.max(Math.round(heatmapRadius * 0.4), 8),
+        9,
+        heatmapRadius,
+      ],
+      "heatmap-opacity": 0.85,
+      "heatmap-color": [
+        "interpolate",
+        ["linear"],
+        ["heatmap-density"],
+        0,
+        "rgba(33,102,172,0)",
+        0.2,
+        "rgb(103,169,207)",
+        0.4,
+        "rgb(209,229,240)",
+        0.6,
+        "rgb(253,219,199)",
+        0.8,
+        "rgb(239,138,98)",
+        1,
+        "rgb(178,24,43)",
+      ],
+    }),
+    [maxWeight, heatmapRadius],
+  );
+
+  const markerLayers = useMemo(() => {
+    if (layerType !== "markers") return [];
+
     return categories
       .filter((cat) => !disabledCategories.has(cat.name))
       .map((cat) => {
@@ -155,10 +233,13 @@ function DeckMarkerLayers({
     grouped,
     colorMap,
     disabledCategories,
+    layerType,
     mode,
     columnRadius,
     elevationScale,
   ]);
+
+  const layers = layerType === "markers" ? markerLayers : [];
 
   const getTooltip = ({ object }) => {
     if (!object) return null;
@@ -178,6 +259,14 @@ function DeckMarkerLayers({
   return (
     <>
       <DeckGLOverlay layers={layers} getTooltip={getTooltip} />
+      {layerType === "heatmap" && heatmapGeoJson && (
+        <GeoJsonLayer
+          id={`${baseId}-heatmap`}
+          type="heatmap"
+          data={heatmapGeoJson}
+          paint={heatmapPaint}
+        />
+      )}
       {showLegend && categories.length > 0 && (
         <div className="pointer-events-auto absolute bottom-6 left-4 z-10 flex w-60 flex-col gap-1.5 rounded-xl border border-neutral-800 bg-neutral-950/90 p-3 text-neutral-100 shadow-lg backdrop-blur">
           <div className="mb-1 flex items-center justify-between">
@@ -189,6 +278,26 @@ function DeckMarkerLayers({
                 Weight: {unit}
               </span>
             )}
+          </div>
+
+          <div className="mb-1 flex rounded-lg border border-neutral-800 bg-neutral-900 p-0.5">
+            {[
+              { id: "markers", label: "Markers" },
+              { id: "heatmap", label: "Heatmap" },
+            ].map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => setLayerType(option.id)}
+                className={`flex-1 cursor-pointer rounded-md py-1 text-[11px] font-semibold transition ${
+                  layerType === option.id
+                    ? "bg-neutral-800 text-white shadow-sm"
+                    : "text-neutral-400 hover:text-neutral-200"
+                }`}
+              >
+                {option.label}
+              </button>
+            ))}
           </div>
 
           {categories.map((cat) => {

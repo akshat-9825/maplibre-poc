@@ -194,11 +194,18 @@ function MapViewMode({
     if (!map) return;
 
     const syncCamera = () => {
-      setCamera({
+      const next = {
         pitch: Math.round(map.getPitch()),
         bearing: normalizeBearing(map.getBearing()),
         zoom: Number(map.getZoom().toFixed(1)),
-      });
+      };
+      setCamera((prev) =>
+        prev.pitch === next.pitch &&
+        prev.bearing === next.bearing &&
+        prev.zoom === next.zoom
+          ? prev
+          : next,
+      );
     };
 
     syncCamera();
