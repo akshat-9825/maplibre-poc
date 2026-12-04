@@ -27,6 +27,7 @@ function DeckGLOverlay({ layers = [], getTooltip, onClick }) {
     const overlay = new MapboxOverlay({
       interleaved: false,
       layers: layersRef.current,
+      glOptions: { preserveDrawingBuffer: true },
       getTooltip: (info) => getTooltipRef.current?.(info) ?? null,
       onClick: (info) => onClickRef.current?.(info),
     });

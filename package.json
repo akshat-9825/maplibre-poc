@@ -18,7 +18,9 @@
     "@deck.gl/mapbox": "^9.4.2",
     "maplibre-gl": "^6.20.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "terra-draw": "^1.40.0",
+    "terra-draw-maplibre-gl-adapter": "^1.5.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",

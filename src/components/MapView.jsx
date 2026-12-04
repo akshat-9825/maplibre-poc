@@ -37,6 +37,7 @@ function MapView({
       center: config.center,
       zoom: config.zoom,
       maplibreLogo: config.maplibreLogo,
+      canvasContextAttributes: { preserveDrawingBuffer: true },
     });
 
     setMapInstance(map);

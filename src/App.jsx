@@ -2,6 +2,7 @@ import { useState } from "react";
 import francePlantsCsv from "../francePlants.csv?raw";
 import DeckMarkerLayers from "./components/DeckMarkerLayers";
 import GeoJsonSampleControl from "./components/GeoJsonSampleControl";
+import MapDrawTools from "./components/MapDrawTools";
 import MapNavigation from "./components/MapNavigation";
 import MapView from "./components/MapView";
 import MapViewMode from "./components/MapViewMode";
@@ -40,6 +41,7 @@ function App() {
           resetZoom={FRANCE_ZOOM}
         />
         <MapNavigation resetCenter={FRANCE_CENTER} resetZoom={FRANCE_ZOOM} />
+        <MapDrawTools />
         <DeckMarkerLayers
           data={PLANTS}
           config={MARKER_CONFIG}
