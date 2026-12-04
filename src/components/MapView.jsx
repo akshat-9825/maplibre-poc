@@ -6,7 +6,7 @@ import { MapContext } from "./MapContext";
 
 setWorkerUrl(workerUrl);
 
-const DEFAULT_STYLE = "https://tiles.openfreemap.org/styles/bright";
+const DEFAULT_STYLE = "https://tiles.openfreemap.org/styles/liberty";
 
 function MapView({
   style = DEFAULT_STYLE,
