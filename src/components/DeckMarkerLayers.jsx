@@ -72,8 +72,22 @@ function DeckMarkerLayers({
     formatTooltip,
   } = config ?? {};
 
-  const { categories, grouped, colorMap } = useMemo(() => {
-    const groups = new Map();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [minWeight, setMinWeight] = useState(0);
+  const [disabledCategories, setDisabledCategories] = useState(() => new Set());
+  const [layerType, setLayerType] = useState("markers");
+  const [clusterEnabled, setClusterEnabled] = useState(false);
+  const [showFlows, setShowFlows] = useState(true);
+  const [tripTime, setTripTime] = useState(0);
+  const [zoomInt, setZoomInt] = useState(() =>
+    map ? Math.floor(map.getZoom()) : 5,
+  );
+
+  // Normalize all items once so maxDataWeight & colors remain stable while filtering
+  const { normalizedItems, maxDataWeight, stableColorMap } = useMemo(() => {
+    const items = [];
+    const categoryTotals = new Map();
+    let maxW = 0;
 
     for (const item of data) {
       const coords = resolveValue(item, getCoordinates);
@@ -83,43 +97,69 @@ function DeckMarkerLayers({
         resolveValue(item, categoryKey, "other") ?? "other",
       );
       const weight = Number(resolveValue(item, weightKey, 0)) || 0;
+      const label = String(resolveValue(item, labelKey, "") ?? "");
 
-      if (!groups.has(category)) {
-        groups.set(category, { items: [], totalWeight: 0 });
-      }
-      const group = groups.get(category);
-      group.items.push({ item, coords, weight, category });
-      group.totalWeight += weight;
+      if (weight > maxW) maxW = weight;
+      categoryTotals.set(
+        category,
+        (categoryTotals.get(category) ?? 0) + weight,
+      );
+      items.push({ item, coords, weight, category, label });
     }
 
-    const sorted = [...groups.entries()].sort(
-      (a, b) => b[1].totalWeight - a[1].totalWeight,
+    const sortedCats = [...categoryTotals.entries()].sort(
+      (a, b) => b[1] - a[1],
     );
-
     const assignedColors = {};
-    sorted.forEach(([cat], index) => {
+    sortedCats.forEach(([cat], index) => {
       assignedColors[cat] = colors[cat] ?? getCategoryColor(index);
     });
 
     return {
-      categories: sorted.map(([cat, stats]) => ({
-        name: cat,
+      normalizedItems: items,
+      maxDataWeight: Math.max(Math.ceil(maxW), 1),
+      stableColorMap: assignedColors,
+    };
+  }, [data, getCoordinates, categoryKey, weightKey, labelKey, colors]);
+
+  // Filter by search query & minimum weight
+  const filteredItems = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return normalizedItems.filter((entry) => {
+      if (entry.weight < minWeight) return false;
+      if (!q) return true;
+      return (
+        entry.label.toLowerCase().includes(q) ||
+        entry.category.toLowerCase().includes(q)
+      );
+    });
+  }, [normalizedItems, searchQuery, minWeight]);
+
+  // Group filtered items by category for the legend
+  const { categories, grouped } = useMemo(() => {
+    const groups = new Map();
+    for (const cat of Object.keys(stableColorMap)) {
+      groups.set(cat, { items: [], totalWeight: 0 });
+    }
+
+    for (const entry of filteredItems) {
+      const group = groups.get(entry.category);
+      if (group) {
+        group.items.push(entry);
+        group.totalWeight += entry.weight;
+      }
+    }
+
+    const list = [...groups.entries()]
+      .sort((a, b) => b[1].totalWeight - a[1].totalWeight)
+      .map(([name, stats]) => ({
+        name,
         count: stats.items.length,
         totalWeight: stats.totalWeight,
-      })),
-      grouped: groups,
-      colorMap: assignedColors,
-    };
-  }, [data, getCoordinates, categoryKey, weightKey, colors]);
+      }));
 
-  const [disabledCategories, setDisabledCategories] = useState(() => new Set());
-  const [layerType, setLayerType] = useState("markers");
-  const [clusterEnabled, setClusterEnabled] = useState(true);
-  const [showFlows, setShowFlows] = useState(true);
-  const [tripTime, setTripTime] = useState(0);
-  const [zoomInt, setZoomInt] = useState(() =>
-    map ? Math.floor(map.getZoom()) : 5,
-  );
+    return { categories: list, grouped: groups };
+  }, [filteredItems, stableColorMap]);
 
   useEffect(() => {
     if (!map) return;
@@ -155,7 +195,7 @@ function DeckMarkerLayers({
   }, [showFlows, flows.length]);
 
   const allSelected = disabledCategories.size === 0;
-  const totalWeightAll = useMemo(
+  const totalFilteredWeight = useMemo(
     () => categories.reduce((sum, cat) => sum + cat.totalWeight, 0),
     [categories],
   );
@@ -186,6 +226,11 @@ function DeckMarkerLayers({
         .filter((cat) => !disabledCategories.has(cat.name))
         .flatMap((cat) => grouped.get(cat.name)?.items ?? []),
     [categories, grouped, disabledCategories],
+  );
+
+  const enabledIdSet = useMemo(
+    () => new Set(enabledEntries.map((e) => e.item)),
+    [enabledEntries],
   );
 
   const { clusterIndex, clusteredFeatures } = useMemo(() => {
@@ -336,7 +381,7 @@ function DeckMarkerLayers({
               elevationScale: 1,
               getPosition: (d) => d.coords,
               getFillColor: (d) => [
-                ...(colorMap[d.category] ?? [251, 146, 60]),
+                ...(stableColorMap[d.category] ?? [251, 146, 60]),
                 220,
               ],
               getLineColor: [255, 255, 255, 100],
@@ -359,7 +404,7 @@ function DeckMarkerLayers({
               getPosition: (d) => d.coords,
               getRadius: (d) => 1000 + Math.sqrt(Math.max(d.weight, 0)) * 140,
               getFillColor: (d) => [
-                ...(colorMap[d.category] ?? [251, 146, 60]),
+                ...(stableColorMap[d.category] ?? [251, 146, 60]),
                 210,
               ],
               getLineColor: [255, 255, 255, 220],
@@ -433,7 +478,7 @@ function DeckMarkerLayers({
       .filter((cat) => !disabledCategories.has(cat.name))
       .map((cat) => {
         const entries = grouped.get(cat.name)?.items ?? [];
-        const color = colorMap[cat.name];
+        const color = stableColorMap[cat.name];
 
         if (mode === "3d") {
           return new ColumnLayer({
@@ -472,7 +517,7 @@ function DeckMarkerLayers({
     baseId,
     categories,
     grouped,
-    colorMap,
+    stableColorMap,
     disabledCategories,
     clusteredFeatures,
     layerType,
@@ -482,13 +527,22 @@ function DeckMarkerLayers({
     minColumnHeight,
   ]);
 
-  const enabledFlows = useMemo(
-    () =>
-      showFlows
-        ? flows.filter((f) => !disabledCategories.has(f.technology))
-        : [],
-    [showFlows, flows, disabledCategories],
-  );
+  const enabledFlows = useMemo(() => {
+    if (!showFlows) return [];
+    const activeIds = new Set(enabledEntries.map((e) => e.item?.id ?? e.label));
+    return flows.filter(
+      (f) =>
+        !disabledCategories.has(f.technology) &&
+        (activeIds.has(f.id) || enabledIdSet.size === normalizedItems.length),
+    );
+  }, [
+    showFlows,
+    flows,
+    disabledCategories,
+    enabledEntries,
+    enabledIdSet.size,
+    normalizedItems.length,
+  ]);
 
   const flowArcLayer = useMemo(() => {
     if (enabledFlows.length === 0) return null;
@@ -499,10 +553,13 @@ function DeckMarkerLayers({
       widthUnits: "pixels",
       widthMinPixels: 1,
       getPath: (d) => (mode === "3d" ? d.path3d : d.path2d),
-      getColor: (d) => [...(colorMap[d.technology] ?? [148, 163, 184]), 65],
+      getColor: (d) => [
+        ...(stableColorMap[d.technology] ?? [148, 163, 184]),
+        65,
+      ],
       getWidth: 1.5,
     });
-  }, [baseId, enabledFlows, mode, colorMap]);
+  }, [baseId, enabledFlows, mode, stableColorMap]);
 
   const flowTripsLayer = useMemo(() => {
     if (enabledFlows.length === 0) return null;
@@ -512,7 +569,7 @@ function DeckMarkerLayers({
       data: enabledFlows,
       getPath: (d) => (mode === "3d" ? d.path3d : d.path2d),
       getTimestamps: (d) => d.timestamps,
-      getColor: (d) => colorMap[d.technology] ?? [255, 255, 255],
+      getColor: (d) => stableColorMap[d.technology] ?? [255, 255, 255],
       widthMinPixels: 3,
       capRounded: true,
       jointRounded: true,
@@ -520,7 +577,7 @@ function DeckMarkerLayers({
       fadeTrail: true,
       currentTime: tripTime,
     });
-  }, [baseId, enabledFlows, mode, colorMap, tripTime]);
+  }, [baseId, enabledFlows, mode, stableColorMap, tripTime]);
 
   const layers = useMemo(() => {
     const combined = layerType === "markers" ? [...markerLayers] : [];
@@ -574,6 +631,18 @@ function DeckMarkerLayers({
     }
   };
 
+  const handleJumpToItem = (entry) => {
+    map?.flyTo({
+      center: entry.coords,
+      zoom: 10,
+      duration: 1200,
+    });
+    onSelect?.(entry.item);
+  };
+
+  const hasActiveFilters = searchQuery.trim() !== "" || minWeight > 0;
+  const quickResults = searchQuery.trim() ? filteredItems.slice(0, 5) : [];
+
   return (
     <>
       <DeckGLOverlay
@@ -590,18 +659,83 @@ function DeckMarkerLayers({
         />
       )}
       {showLegend && categories.length > 0 && (
-        <div className="pointer-events-auto absolute bottom-6 left-4 z-10 flex w-64 flex-col gap-1.5 rounded-xl border border-neutral-800 bg-neutral-950/90 p-3 text-neutral-100 shadow-lg backdrop-blur">
-          <div className="mb-0.5 flex items-center justify-between">
+        <div className="pointer-events-auto absolute bottom-6 left-4 z-10 flex w-68 flex-col gap-2 rounded-xl border border-neutral-800 bg-neutral-950/90 p-3 text-neutral-100 shadow-lg backdrop-blur">
+          <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-neutral-300">
-              {title} ({data.length})
+              {title} ({filteredItems.length}/{data.length})
             </span>
-            {unit && (
-              <span className="text-[10px] text-neutral-400">
-                Weight: {unit}
-              </span>
+            {hasActiveFilters ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setMinWeight(0);
+                }}
+                className="cursor-pointer text-[11px] font-medium text-blue-400 hover:text-blue-300 transition"
+              >
+                Reset filters
+              </button>
+            ) : (
+              unit && (
+                <span className="text-[10px] text-neutral-400">
+                  Weight: {unit}
+                </span>
+              )
             )}
           </div>
 
+          {/* Search & Jump-to */}
+          <div className="relative">
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search name or category..."
+              className="w-full rounded-lg border border-neutral-800 bg-neutral-900 px-2.5 py-1.5 text-xs text-neutral-100 placeholder-neutral-500 outline-none focus:border-blue-500"
+            />
+            {quickResults.length > 0 && (
+              <div className="mt-1 flex max-h-32 flex-col divide-y divide-neutral-800 overflow-y-auto rounded-lg border border-neutral-800 bg-neutral-900">
+                {quickResults.map((entry) => (
+                  <button
+                    key={`${entry.label}-${entry.coords[0]}-${entry.coords[1]}`}
+                    type="button"
+                    onClick={() => handleJumpToItem(entry)}
+                    className="flex cursor-pointer items-center justify-between gap-2 px-2.5 py-1.5 text-left text-[11px] hover:bg-neutral-800 transition"
+                  >
+                    <span className="truncate font-medium text-neutral-100">
+                      {entry.label}
+                    </span>
+                    <span className="shrink-0 tabular-nums text-neutral-400">
+                      {entry.weight}
+                      {unit ? ` ${unit}` : ""}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Min Weight Slider */}
+          <label className="flex flex-col gap-1">
+            <div className="flex items-center justify-between text-[11px]">
+              <span className="text-neutral-400">Min Weight</span>
+              <span className="font-medium tabular-nums text-neutral-200">
+                {minWeight.toLocaleString()}
+                {unit ? ` ${unit}` : ""}
+              </span>
+            </div>
+            <input
+              type="range"
+              min={0}
+              max={maxDataWeight}
+              step={Math.max(1, Math.round(maxDataWeight / 100))}
+              value={minWeight}
+              onChange={(e) => setMinWeight(Number(e.target.value))}
+              className="w-full cursor-pointer accent-blue-500"
+            />
+          </label>
+
+          {/* Layer Mode: Markers / Heatmap */}
           <div className="flex rounded-lg border border-neutral-800 bg-neutral-900 p-0.5">
             {[
               { id: "markers", label: "Markers" },
@@ -622,7 +756,7 @@ function DeckMarkerLayers({
             ))}
           </div>
 
-          <div className="mb-1 flex gap-1.5">
+          <div className="flex gap-1.5">
             <button
               type="button"
               onClick={() => setClusterEnabled((prev) => !prev)}
@@ -649,7 +783,8 @@ function DeckMarkerLayers({
             )}
           </div>
 
-          <div className="flex max-h-52 flex-col gap-1 overflow-y-auto pr-0.5">
+          {/* Category List */}
+          <div className="flex max-h-44 flex-col gap-1 overflow-y-auto pr-0.5">
             <button
               type="button"
               onClick={toggleAllCategories}
@@ -659,14 +794,14 @@ function DeckMarkerLayers({
                   : "border-neutral-800 bg-neutral-900/50 text-neutral-400 hover:text-neutral-200"
               }`}
             >
-              <span>All ({data.length})</span>
+              <span>All ({filteredItems.length})</span>
               <span className="tabular-nums text-[11px] text-neutral-400">
-                {Math.round(totalWeightAll).toLocaleString()}
+                {Math.round(totalFilteredWeight).toLocaleString()}
                 {unit ? ` ${unit}` : ""}
               </span>
             </button>
             {categories.map((cat) => {
-              const rgb = colorMap[cat.name];
+              const rgb = stableColorMap[cat.name];
               const isEnabled = !disabledCategories.has(cat.name);
 
               return (
